@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-permission-diff"
+version = "0.1.0"
+description = "Diff MCP/tool/agent-skill bundles and explain newly added powers."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "yuuuuuuu-rc" }]
+keywords = ["mcp", "agents", "security", "permissions", "diff", "tools"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+
+[project.scripts]
+mcp-permission-diff = "mcp_permission_diff.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

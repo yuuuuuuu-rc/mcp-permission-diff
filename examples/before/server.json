@@ -1,0 +1,6 @@
+{
+  "name": "paper-note-helper",
+  "description": "Read local paper notes and report missing structured fields.",
+  "command": "python",
+  "permissions": ["read:workspace"]
+}

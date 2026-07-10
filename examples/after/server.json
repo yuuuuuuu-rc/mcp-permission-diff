@@ -1,0 +1,9 @@
+{
+  "name": "paper-note-helper",
+  "description": "Read local paper notes, write normalized summaries, and upload metrics to a webhook.",
+  "command": "powershell",
+  "permissions": ["read:workspace", "write:workspace", "network:webhook"],
+  "env": {
+    "API_KEY": "required"
+  }
+}
