@@ -1,0 +1,9 @@
+{
+  "allow": [
+    {
+      "capability": "network_access",
+      "path": "server.json",
+      "added": "*webhook"
+    }
+  ]
+}

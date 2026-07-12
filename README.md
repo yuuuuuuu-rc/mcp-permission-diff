@@ -80,6 +80,33 @@ Exit codes:
 - `1`: added capabilities at or above threshold
 - `2`: invalid input or unreadable paths
 
+## Reviewed Change Allowlists
+
+When a capability change has already been reviewed, keep it visible in version
+control without failing every future upgrade check:
+
+```bash
+python -m mcp_permission_diff diff old_bundle new_bundle --allowlist allowlist.json --fail-on medium
+```
+
+Allowlist files are JSON lists, or objects with an `allow` list:
+
+```json
+{
+  "allow": [
+    {
+      "capability": "network_access",
+      "path": "server.json",
+      "added": "*webhook"
+    }
+  ]
+}
+```
+
+`capability`, `path`, and `added` support `*` wildcards. Keep entries narrow so
+new command execution, secrets, or broad filesystem access still surface during
+agent tool reviews.
+
 ## Relationship To mcp-tool-risk-linter
 
 - `mcp-tool-risk-linter`: scans a current bundle for risky content.
@@ -96,7 +123,6 @@ python -m mcp_permission_diff diff old_bundle new_bundle
 
 - Compare two git refs directly.
 - SARIF output for GitHub code scanning.
-- Allowlist reviewed capability changes.
 - MCP-specific manifest adapters.
 - Human-readable upgrade risk summaries for release notes.
 

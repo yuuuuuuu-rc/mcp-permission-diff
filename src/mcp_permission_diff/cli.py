@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 import sys
 
+from .allowlist import apply_allowlist, load_allowlist
 from .diff import SEVERITY_RANK, changes_to_json, compare_paths
 
 
@@ -26,6 +27,12 @@ def cmd_diff(args: argparse.Namespace) -> int:
         print(f"after path does not exist: {after}", file=sys.stderr)
         return 2
     changes = compare_paths(before, after)
+    if args.allowlist:
+        try:
+            changes = apply_allowlist(changes, load_allowlist(args.allowlist))
+        except (OSError, ValueError) as exc:
+            print(f"invalid allowlist: {exc}", file=sys.stderr)
+            return 2
     if args.format == "json":
         print(changes_to_json(changes))
     else:
@@ -42,6 +49,7 @@ def build_parser() -> argparse.ArgumentParser:
     diff.add_argument("after", type=Path)
     diff.add_argument("--format", choices=("text", "json"), default="text")
     diff.add_argument("--fail-on", choices=("low", "medium", "high"), default="high")
+    diff.add_argument("--allowlist", type=Path, help="JSON file of reviewed capability changes to ignore")
     diff.set_defaults(func=cmd_diff)
     return parser
 
